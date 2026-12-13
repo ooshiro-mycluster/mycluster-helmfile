@@ -9,13 +9,24 @@ permissions:
 jobs:
   helmfile-lint:
     name: Helmfile Lint
-    runs-on: ubuntu-latest
+    runs-on:
+      - mycluster
+      - arm64
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
+
+      - name: Setup tools
+        uses: jdx/mise-action@v5.6.0
 
       - name: Run helmfile lint
         uses: helmfile/helmfile-action@v2.4.9
         with:
           helmfile-args: lint
           helmfile-version: v1.8.6
+          helm-version: v4.3.2
+          helm-plugins: >
+            https://github.com/databus23/helm-diff@v3.15.15,
+            https://github.com/jkroepke/helm-secrets@v4.7.4
+        env:
+          SOPS_AGE_KEY: ${{ secrets.AGE_SECRET_KEY }}

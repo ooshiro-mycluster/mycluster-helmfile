@@ -1,0 +1,26 @@
+---
+releases:
+  - name: gha-runner-scale-set-controller
+    createNamespace: true
+    namespace: actions-runner-system
+    chart: oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller
+    version: 0.15.1
+    inherit:
+      - template: default
+    needs:
+      - actions-runner/github-app-secret
+  - name: gha-runner-scale-set
+    createNamespace: true
+    namespace: actions-runner
+    chart: oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set
+    version: 0.15.1
+    inherit:
+      - template: default
+    needs:
+      - actions-runner/github-app-secret
+  - name: github-app-secret
+    namespace: actions-runner
+    chart: bedag/raw
+    version: 2.0.2
+    secrets:
+      - "./secrets/github-app.yaml"

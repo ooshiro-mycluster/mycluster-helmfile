@@ -1,0 +1,7 @@
+version: 1.8.6
+dependencies:
+  - name: raw
+    repository: https://bedag.github.io/helm-charts
+    version: 2.0.2
+digest: sha256:40e5ba11494e4aa6e987f7a6f2f0cde9f8f23bad3cfd0463fe79cbc62cd37188
+generated: "2026-12-10T23:32:22.8615659+09:00"

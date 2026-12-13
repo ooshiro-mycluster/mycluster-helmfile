@@ -6,6 +6,7 @@ workflows:
     '.github/workflows/lint.yaml':
         - 'actions/checkout@v7.0.1'
         - 'helmfile/helmfile-action@v2.4.9'
+        - 'jdx/mise-action@v5.6.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -17,3 +18,8 @@ dependencies:
         commit: 'sha1-62818df621e4726e3da06c567b40c55138e93281'
         owner_id: 83191469
         repo_id: 573968519
+    'jdx/mise-action@v5.6.0':
+        ref: 'v5.6.0'
+        commit: 'sha1-138657d3802327733c2c415677eb495ff96a46ca'
+        owner_id: 216188
+        repo_id: 738284564

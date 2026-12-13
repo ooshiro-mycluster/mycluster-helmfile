@@ -1,0 +1,7 @@
+---
+maxRunners: 5
+minRunners: 0
+listenerConfig:
+  scaler:
+    qps: 60
+    burst: 100
