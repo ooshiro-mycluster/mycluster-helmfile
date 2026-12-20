@@ -1,0 +1,48 @@
+---
+name: KubeDiagrams
+on:
+  push:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  kube-diagrams:
+    name: KubeDiagrams
+    runs-on:
+      - mycluster
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup tools
+        uses: jdx/mise-action@v5.6.0
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes graphviz
+
+      - name: Render manifests
+        id: helmfile
+        uses: helmfile/helmfile-action@v2.4.9
+        with:
+          helmfile-args: template
+          helmfile-version: v1.8.6
+          helm-version: v4.3.2
+          helm-plugins: >
+            https://github.com/databus23/helm-diff@v3.15.15,
+            https://github.com/jkroepke/helm-secrets@v4.7.4
+        env:
+          SOPS_AGE_KEY: ${{ secrets.AGE_SECRET_KEY }}
+
+      - name: KubeDiagrams
+        run: |
+          mkdir -p docs/img
+          uv run kube-diagrams -o docs/img/mycluster.png - >/dev/null 2>&1 <<'EOF'
+          ${{ steps.helmfile.outputs.helmfile-stdout }}
+          EOF
