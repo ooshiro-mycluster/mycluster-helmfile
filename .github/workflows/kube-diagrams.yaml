@@ -41,8 +41,8 @@ jobs:
           SOPS_AGE_KEY: ${{ secrets.AGE_SECRET_KEY }}
 
       - name: KubeDiagrams
+        env:
+          HELMFILE_STDOUT: ${{ steps.helmfile.outputs.helmfile-stdout }}
         run: |
           mkdir -p docs/img
-          uv run kube-diagrams -o docs/img/mycluster.png - >/dev/null 2>&1 <<'EOF'
-          ${{ steps.helmfile.outputs.helmfile-stdout }}
-          EOF
+          printf '%s' "$HELMFILE_STDOUT" | uv run kube-diagrams -o docs/img/mycluster.png - >/dev/null 2>&1
